@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك أسئلة الجيولوجيا | البلورات والمعادن</title>
+    <!-- خط Cairo للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0a0e1a',
+                            900: '#13192b',
+                            800: '#1a2238',
+                            700: '#232c45',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        /* تدرج العنوان الرئيسي */
+        .gradient-title {
+            background: linear-gradient(90deg, #f472b6 0%, #c084fc 35%, #60a5fa 70%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        /* حدود علوية متدرجة للبطاقات */
+        .card-top-gradient-1 {
+            background: linear-gradient(90deg, #f43f5e, #fb923c, #facc15);
+        }
+        .card-top-gradient-2 {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+        }
+        .card-top-gradient-3 {
+            background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6);
+        }
+        /* أنيميشن انتقال سلس */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.25s ease-out forwards;
+        }
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232c45;
+            border-radius: 9999px;
+        }
+        .light ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+        }
+        /* مربع اختيار Shuffle */
+        .custom-checkbox {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #475569;
+            border-radius: 5px;
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+        .custom-checkbox:checked {
+            background: #3b82f6;
+            border-color: #3b82f6;
+        }
+        .custom-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -52%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0a0e1a] dark:text-slate-100 min-h-screen antialiased selection:bg-blue-500/30">
+
+    <!-- الخلفية المتوهجة الناعمة في الوضع الداكن -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden hidden dark:block -z-10">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-blue-600/15 rounded-full blur-[120px]"></div>
+        <div class="absolute top-1/3 -left-40 w-96 h-96 bg-purple-600/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- ======================== الصفحة الرئيسية (HUB VIEW) ======================== -->
+    <div id="hubView" class="max-w-3xl mx-auto px-4 py-6 sm:py-10 animate-slide-up">
+        <!-- الشريط العلوي للرئيسية -->
+        <div class="flex items-center justify-between mb-8">
+            <span class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
+                الجيولوجيا &bull; بنك الأسئلة التفاعلي
+            </span>
+            <button onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-white dark:bg-[#13192b] border border-slate-200 dark:border-[#232c45] flex items-center justify-center text-amber-500 hover:scale-105 transition shadow-sm" title="تبديل المظهر">
+                <!-- شمس -->
+                <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                <!-- قمر -->
+                <svg class="w-5 h-5 block dark:hidden text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+            </button>
+        </div>
+
+        <!-- الهيرو والعنوان -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#13192b] border border-slate-200 dark:border-[#232c45] text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 mb-5 shadow-sm">
+                <span class="text-rose-500">✦</span>
+                <span id="hubTotalBadge">قسمان &bull; 108 سؤال موثق</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-black gradient-title leading-tight mb-4">
+                بنك أسئلة الجيولوجيا
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+                اختر القسم الذي تريد مراجعته، حدد وضع الاختبار ونوع الأسئلة، وابدأ التحدي مع شرح علمي دقيق لكل إجابة.
+            </p>
+        </div>
+
+        <!-- اختيار الوضع (Practice / Exam) -->
+        <div class="bg-slate-200/70 dark:bg-[#13192b] p-1.5 rounded-2xl border border-slate-200 dark:border-[#232c45] grid grid-cols-2 gap-1.5 mb-4 shadow-sm">
+            <button id="modePracticeBtn" onclick="setMode('practice')" class="py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition bg-blue-600 text-white shadow-md shadow-blue-600/20">
+                تدريب (تصحيح فوري)
+            </button>
+            <button id="modeExamBtn" onclick="setMode('exam')" class="py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                امتحان (النتيجة في النهاية)
+            </button>
+        </div>
+
+        <!-- اختيار نوع الأسئلة (3 سلايدات / تبويبات) -->
+        <div class="bg-slate-200/70 dark:bg-[#13192b] p-1.5 rounded-2xl border border-slate-200 dark:border-[#232c45] flex flex-wrap gap-1.5 mb-4 shadow-sm">
+            <button id="typeAllBtn" onclick="setType('all')" class="flex-1 min-w-[90px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-blue-600 text-white shadow-sm">
+                الكل
+            </button>
+            <button id="typeTfBtn" onclick="setType('tf')" class="flex-1 min-w-[90px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                صح / خطأ
+            </button>
+            <button id="typeMcqBtn" onclick="setType('mcq')" class="flex-1 min-w-[90px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                اختياري
+            </button>
+        </div>
+
+        <!-- خيار خلط الأسئلة (مفعل افتراضياً) -->
+        <div class="flex items-center justify-between px-2 mb-8">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <input type="checkbox" id="shuffleCheck" checked class="custom-checkbox">
+                <span class="text-sm font-bold text-slate-700 dark:text-slate-300">خلط الأسئلة عشوائياً (Shuffle)</span>
+            </label>
+            <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/50 px-2.5 py-1 rounded-lg">
+                لا يوجد تتابع للصح أو الخطأ
+            </span>
+        </div>
+
+        <!-- بطاقات الأقسام -->
+        <div class="space-y-4">
+            <!-- بطاقة 1: البلورات -->
+            <div class="bg-white dark:bg-[#13192b] rounded-2xl border border-slate-200 dark:border-[#232c45] overflow-hidden shadow-lg hover:border-slate-300 dark:hover:border-slate-600 transition group">
+                <div class="h-1 w-full card-top-gradient-1"></div>
+                <div class="p-5 sm:p-6">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-xl mb-3">
+                                ◈
+                            </div>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-1">
+                                1. أولاً: البلورات
+                            </h2>
+                            <p id="crystalsMeta" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mb-4">
+                                58 سؤالاً &bull; 45 صح/خطأ &bull; 13 اختياري
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="startQuiz('crystals')" class="inline-flex items-center gap-2 text-sm font-extrabold text-rose-500 hover:text-rose-400 transition group-hover:-translate-x-1">
+                        <span>ابدأ امتحان البلورات</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقة 2: المعادن -->
+            <div class="bg-white dark:bg-[#13192b] rounded-2xl border border-slate-200 dark:border-[#232c45] overflow-hidden shadow-lg hover:border-slate-300 dark:hover:border-slate-600 transition group">
+                <div class="h-1 w-full card-top-gradient-2"></div>
+                <div class="p-5 sm:p-6">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-xl mb-3">
+                        ❖
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-1">
+                        2. ثانياً: المعادن
+                    </h2>
+                    <p id="mineralsMeta" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mb-4">
+                        50 سؤالاً &bull; 35 صح/خطأ &bull; 15 اختياري
+                    </p>
+                    <button onclick="startQuiz('minerals')" class="inline-flex items-center gap-2 text-sm font-extrabold text-blue-500 hover:text-blue-400 transition group-hover:-translate-x-1">
+                        <span>ابدأ امتحان المعادن</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقة 3: اختبار شامل -->
+            <div class="bg-white dark:bg-[#13192b] rounded-2xl border border-slate-200 dark:border-[#232c45] overflow-hidden shadow-lg hover:border-slate-300 dark:hover:border-slate-600 transition group">
+                <div class="h-1 w-full card-top-gradient-3"></div>
+                <div class="p-5 sm:p-6">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl mb-3">
+                        ★
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-1">
+                        3. اختبار شامل (البلورات + المعادن)
+                    </h2>
+                    <p id="allMeta" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mb-4">
+                        108 سؤالاً &bull; 80 صح/خطأ &bull; 28 اختياري
+                    </p>
+                    <button onclick="startQuiz('all')" class="inline-flex items-center gap-2 text-sm font-extrabold text-emerald-500 hover:text-emerald-400 transition group-hover:-translate-x-1">
+                        <span>ابدأ الاختبار الشامل</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== واجهة الأسئلة (QUIZ VIEW) ======================== -->
+    <div id="quizView" class="hidden max-w-3xl mx-auto px-4 py-4 sm:py-6 min-h-screen flex flex-col">
+        <!-- الشريط العلوي -->
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-[#232c45] mb-4">
+            <button onclick="goHome()" class="px-3.5 py-2 rounded-full bg-white dark:bg-[#13192b] border border-slate-200 dark:border-[#232c45] text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:border-blue-500 transition flex items-center gap-1.5 shadow-sm">
+                <span>→</span>
+                <span>العودة للرئيسية</span>
+            </button>
+
+            <div id="quizHeaderTitle" class="text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-300 truncate">
+                أولاً: البلورات
+            </div>
+
+            <button onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-white dark:bg-[#13192b] border border-slate-200 dark:border-[#232c45] flex items-center justify-center text-amber-500 hover:scale-105 transition shadow-sm" title="تبديل المظهر">
+                <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                <svg class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+            </button>
+        </div>
+
+        <!-- شريط التقدم الرفيع -->
+        <div class="w-full h-1.5 bg-slate-200 dark:bg-[#13192b] rounded-full overflow-hidden mb-4">
+            <div id="progressBar" class="h-full bg-gradient-to-l from-blue-500 to-purple-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- شريط الشارات (Pills) -->
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span id="pillIndex" class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-600 text-white shadow-sm">
+                سؤال 1 من 58
+            </span>
+            <span id="pillScore" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                الدرجة: 0
+            </span>
+            <span id="pillSection" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 dark:bg-[#13192b] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-[#232c45]">
+                البلورات
+            </span>
+            <span id="pillType" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                صح / خطأ
+            </span>
+            <button id="starBtn" onclick="toggleStar()" class="mr-auto px-3 py-1 rounded-full text-xs font-bold bg-white dark:bg-[#13192b] border border-slate-200 dark:border-[#232c45] text-slate-600 dark:text-slate-300 hover:border-amber-400 transition flex items-center gap-1">
+                <span id="starIcon">☆</span>
+                <span>تمييز</span>
+            </button>
+        </div>
+
+        <!-- بطاقة السؤال -->
+        <div class="bg-white dark:bg-[#13192b] rounded-3xl border border-slate-200 dark:border-[#232c45] p-5 sm:p-7 shadow-xl mb-5 animate-slide-up">
+            <h2 id="questionText" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-relaxed mb-6">
+                <!-- نص السؤال -->
+            </h2>
+
+            <!-- خيارات الإجابة -->
+            <div id="optionsContainer" class="space-y-3">
+                <!-- يتم حقن الخيارات هنا -->
+            </div>
+
+            <!-- صندوق التوضيح العلمي (يظهر في وضع التدريب بعد الإجابة) -->
+            <div id="explanationBox" class="hidden mt-5 p-4 rounded-2xl border text-sm leading-relaxed">
+                <!-- الشرح العلمي -->
+            </div>
+
+            <!-- أزرار التنقل -->
+            <div class="flex items-center justify-between gap-3 mt-7 pt-5 border-t border-slate-100 dark:border-[#232c45]">
+                <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#1a2238] border border-slate-200 dark:border-[#232c45] text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#232c45] disabled:opacity-40 disabled:cursor-not-allowed transition">
+                    → السابق
+                </button>
+                <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold shadow-lg shadow-blue-600/25 transition">
+                    التالي ←
+                </button>
+            </div>
+        </div>
+
+        <!-- شبكة أرقام الأسئلة السفلية (Question Navigator Grid) -->
+        <div class="bg-white dark:bg-[#13192b] rounded-2xl border border-slate-200 dark:border-[#232c45] p-4 shadow-md">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">الانتقال السريع بين الأسئلة</span>
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400" id="answeredCountLabel">تمت الإجابة: 0</span>
+            </div>
+            <div id="navigatorGrid" class="grid grid-cols-7 sm:grid-cols-10 md:grid-cols-12 gap-2 max-h-44 overflow-y-auto pl-1">
+                <!-- مربعات الأرقام -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== شاشة النتائج (RESULTS VIEW) ======================== -->
+    <div id="resultsView" class="hidden max-w-3xl mx-auto px-4 py-10 animate-slide-up">
+        <div class="bg-white dark:bg-[#13192b] rounded-3xl border border-slate-200 dark:border-[#232c45] p-6 sm:p-10 text-center shadow-2xl mb-6">
+            <div id="resultEmoji" class="text-5xl mb-3">🎉</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-2">انتهى الاختبار!</h2>
+            <p id="resultSubtitle" class="text-sm text-slate-500 dark:text-slate-400 mb-6">ملخص أدائك في الاختبار</p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+                <div class="bg-slate-50 dark:bg-[#0a0e1a] rounded-2xl p-4 border border-slate-200 dark:border-[#232c45]">
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">الإجمالي</div>
+                    <div id="resTotal" class="text-2xl font-black text-slate-900 dark:text-white">0</div>
+                </div>
+                <div class="bg-emerald-500/10 rounded-2xl p-4 border border-emerald-500/30">
+                    <div class="text-xs text-emerald-600 dark:text-emerald-400 mb-1">صحيحة</div>
+                    <div id="resCorrect" class="text-2xl font-black text-emerald-600 dark:text-emerald-400">0</div>
+                </div>
+                <div class="bg-rose-500/10 rounded-2xl p-4 border border-rose-500/30">
+                    <div class="text-xs text-rose-600 dark:text-rose-400 mb-1">خاطئة</div>
+                    <div id="resWrong" class="text-2xl font-black text-rose-600 dark:text-rose-400">0</div>
+                </div>
+                <div class="bg-blue-500/10 rounded-2xl p-4 border border-blue-500/30">
+                    <div class="text-xs text-blue-600 dark:text-blue-400 mb-1">النسبة</div>
+                    <div id="resPercent" class="text-2xl font-black text-blue-600 dark:text-blue-400">0%</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="restartSameQuiz()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold shadow-lg shadow-blue-600/25 transition">
+                    إعادة الاختبار
+                </button>
+                <button onclick="goHome()" class="px-6 py-3 rounded-xl bg-slate-100 dark:bg-[#1a2238] border border-slate-200 dark:border-[#232c45] text-slate-800 dark:text-white text-sm font-bold hover:bg-slate-200 dark:hover:bg-[#232c45] transition">
+                    العودة للرئيسية
+                </button>
+            </div>
+        </div>
+
+        <!-- مراجعة الأخطاء -->
+        <div id="reviewWrongSection" class="hidden">
+            <h3 class="text-lg font-extrabold text-rose-500 mb-4 flex items-center gap-2">
+                <span>✗</span>
+                <span>مراجعة الأخطاء والتوضيح العلمي</span>
+            </h3>
+            <div id="reviewWrongList" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <script>
+        // =================== قاعدة البيانات (القسم الأول: البلورات - 58 سؤالاً) ===================
+        // مخلوطة مسبقاً بحيث لا تتتابع أسئلة صح وراء بعضها ولا خطأ وراء بعضها
+        const crystalsQuestions = [
+            { id: "c1", section: "crystals", secName: "البلورات", type: "tf", q: "النظام الرباعي (a = b ≠ c) (α = β = δ = 90°)", ans: true, exp: "عبارة صحيحة؛ في النظام الرباعي يتساوى المحوران الأفقيان ويختلف عنهما الرأسي وجميع الزوايا قائمة." },
+            { id: "c29", section: "crystals", secName: "البلورات", type: "tf", q: "الهرم المزدوج في نظام الرباعي يتكون من ستة أوجه", ans: false, exp: "خطأ؛ الصواب: يتكون الهرم المزدوج الرباعي من 8 أوجه مثلثة (4 علوية و4 سفلية)." },
+            { id: "c2", section: "crystals", secName: "البلورات", type: "tf", q: "النظام الرباعي يوجد به محور رباعي ينطبق على المحور ج", ans: true, exp: "عبارة صحيحة؛ المحور الرأسي (ج) هو محور تماثل رباعي." },
+            { id: "c30", section: "crystals", secName: "البلورات", type: "tf", q: "الهرم المزدوج في المكعب يتكون من ستة أوجه", ans: false, exp: "خطأ؛ الصواب: المكعب ليس به هرم مزدوج بل ثماني الأوجه يتكون من 8 أوجه." },
+            { id: "c3", section: "crystals", secName: "البلورات", type: "tf", q: "النظام الرباعي يوجد به أربع محاور ثنائية", ans: true, exp: "عبارة صحيحة؛ يحتوي النظام الرباعي على 4 محاور تماثل ثنائية أفقية." },
+            { id: "c31", section: "crystals", secName: "البلورات", type: "tf", q: "المنشور في نظام السداسي يتكون من ستة أوجه فقط في جميع حالاته", ans: false, exp: "خطأ؛ الصواب: قد يكون المنشور السداسي ثنائياً يتكون من 12 وجهاً." },
+            { id: "c4", section: "crystals", secName: "البلورات", type: "tf", q: "النظام الرباعي يوجد به خمس مستويات", ans: true, exp: "عبارة صحيحة؛ مستوى أفقي واحد و4 مستويات رأسية." },
+            { id: "c32", section: "crystals", secName: "البلورات", type: "tf", q: "المنشور هو شكل مغلق", ans: false, exp: "خطأ؛ الصواب: المنشور شكل مفتوح لأنه لا يغلق الفراغ من أعلى وأسفل." },
+            { id: "c5", section: "crystals", secName: "البلورات", type: "tf", q: "النظام الرباعي يوجد به مركز تماثل", ans: true, exp: "عبارة صحيحة؛ تتوفر في النظام الرباعي الكامل خاصية مركز التماثل." },
+            { id: "c33", section: "crystals", secName: "البلورات", type: "tf", q: "قبة أ هي شكل مغلق", ans: false, exp: "خطأ؛ الصواب: القبة شكل مفتوح يتكون من وجهين فقط." },
+            { id: "c6", section: "crystals", secName: "البلورات", type: "tf", q: "أهم المعادن التي تتبلور في نظام الرباعي معدن الزركون ومعدن الروتيل", ans: true, exp: "عبارة صحيحة؛ الزركون والروتيل من أشهر معادن النظام الرباعي." },
+            { id: "c34", section: "crystals", secName: "البلورات", type: "tf", q: "الهرم المزدوج هو شكل مفتوح", ans: false, exp: "خطأ؛ الصواب: الهرم المزدوج شكل مغلق يحيط بالفراغ تماماً." },
+            { id: "c7", section: "crystals", secName: "البلورات", type: "tf", q: "يوجد مسطح قاعدي (001) في نظام الرباعي", ans: true, exp: "عبارة صحيحة؛ المسطح القاعدي يقطع المحور الرأسي ويوازي المحورين الأفقيين." },
+            { id: "c35", section: "crystals", secName: "البلورات", type: "tf", q: "المسطح الأمامي هو شكل مغلق", ans: false, exp: "خطأ؛ الصواب: المسطح شكل مفتوح يتكون من وجهين متقابلين." },
+            { id: "c8", section: "crystals", secName: "البلورات", type: "tf", q: "منشور رباعي طراز أول (110) في نظام الرباعي", ans: true, exp: "عبارة صحيحة." },
+            { id: "c36", section: "crystals", secName: "البلورات", type: "tf", q: "المكعب هو شكل مفتوح", ans: false, exp: "خطأ؛ الصواب: المكعب شكل مغلق يتكون من 6 أوجه." },
+            { id: "c9", section: "crystals", secName: "البلورات", type: "tf", q: "منشور رباعي طراز ثاني (100) في نظام الرباعي", ans: true, exp: "عبارة صحيحة." },
+            { id: "c37", section: "crystals", secName: "البلورات", type: "tf", q: "ثماني الأوجه هو شكل مفتوح", ans: false, exp: "خطأ؛ الصواب: ثماني الأوجه شكل مغلق يتكون من 8 أوجه." },
+            { id: "c10", section: "crystals", secName: "البلورات", type: "tf", q: "النظام المعيني (a ≠ b ≠ c) (α = β = δ = 90°)", ans: true, exp: "عبارة صحيحة؛ محاوره الثلاثة غير متساوية وزواياه قائمة." },
+            { id: "c38", section: "crystals", secName: "البلورات", type: "tf", q: "معامل ميلر لشكل المكعب هو (111)", ans: false, exp: "خطأ؛ الصواب: معامل ميلر للمكعب هو (100)." },
+            { id: "c11", section: "crystals", secName: "البلورات", type: "tf", q: "النظام المعيني يوجد به ثلاث محاور ثنائية", ans: true, exp: "عبارة صحيحة." },
+            { id: "c39", section: "crystals", secName: "البلورات", type: "tf", q: "معامل ميلر لشكل الثماني الأوجه هو (110)", ans: false, exp: "خطأ؛ الصواب: معامل ميلر لثماني الأوجه هو (111)." },
+            { id: "c12", section: "crystals", secName: "البلورات", type: "tf", q: "النظام المعيني يوجد به ثلاث مستويات تماثل", ans: true, exp: "عبارة صحيحة." },
+            { id: "c40", section: "crystals", secName: "البلورات", type: "tf", q: "شكل المكعب يتكون من أربعة أوجه", ans: false, exp: "خطأ؛ الصواب: المكعب يتكون من 6 أوجه مربعة." },
+            { id: "c13", section: "crystals", secName: "البلورات", type: "tf", q: "النظام المعيني يوجد به مركز تماثل", ans: true, exp: "عبارة صحيحة." },
+            { id: "c41", section: "crystals", secName: "البلورات", type: "tf", q: "شكل المنشور يتكون من خمسة أوجه", ans: false, exp: "خطأ؛ الصواب: المنشور يتكون من 4 أوجه أو 6 أو 8 أو 12 وجهاً حسب النظام." },
+            { id: "c14", section: "crystals", secName: "البلورات", type: "tf", q: "النظام المكعب (a = b = c) (α = β = δ = 90°)", ans: true, exp: "عبارة صحيحة؛ أعلى الأنظمة البلورية تماثلاً." },
+            { id: "c42", section: "crystals", secName: "البلورات", type: "tf", q: "شكل الثمانية أوجه يتكون من أربعة أوجه", ans: false, exp: "خطأ؛ الصواب: يتكون من 8 أوجه مثلثة." },
+            { id: "c15", section: "crystals", secName: "البلورات", type: "tf", q: "النظام المكعب يوجد به ثلاث محاور رباعية وأربع محاور ثلاثية وستة محاور ثنائية", ans: true, exp: "عبارة صحيحة." },
+            { id: "c43", section: "crystals", secName: "البلورات", type: "tf", q: "شكل أربعة الستة أوجه يتكون من أربعة أوجه", ans: false, exp: "خطأ؛ الصواب: يتكون من 24 وجهاً." },
+            { id: "c16", section: "crystals", secName: "البلورات", type: "tf", q: "النظام المكعب يوجد به تسعة مستويات تماثل", ans: true, exp: "عبارة صحيحة (3 محورية + 6 قطرية)." },
+            { id: "c44", section: "crystals", secName: "البلورات", type: "tf", q: "شكل المسطح القاعدي يتكون من أربعة أوجه", ans: false, exp: "خطأ؛ الصواب: يتكون من وجهين متوازيين." },
+            { id: "c17", section: "crystals", secName: "البلورات", type: "tf", q: "أهم المعادن التي تتبلور في نظام المكعب معدن الهاليت ومعدن الجالينا", ans: true, exp: "عبارة صحيحة." },
+            { id: "c45", section: "crystals", secName: "البلورات", type: "tf", q: "شكل القبة ب يتكون من خمسة أوجه", ans: false, exp: "خطأ؛ الصواب: يتكون من وجهين فقط." },
+            { id: "c18", section: "crystals", secName: "البلورات", type: "tf", q: "نظام الميل الواحد (a ≠ b ≠ c) (α = δ = 90° ≠ β > 90°)", ans: true, exp: "عبارة صحيحة." },
+            { id: "c19", section: "crystals", secName: "البلورات", type: "tf", q: "نظام الميل الواحد يوجد به محور ثنائي واحد ومستوى تماثل واحد ومركز تماثل", ans: true, exp: "عبارة صحيحة." },
+            { id: "c20", section: "crystals", secName: "البلورات", type: "tf", q: "أهم المعادن التي تتبلور في نظام الميل الواحد معدن الأرثوكليز ومعدن الجبس", ans: true, exp: "عبارة صحيحة." },
+            { id: "c21", section: "crystals", secName: "البلورات", type: "tf", q: "نظام الميول الثلاثة (a ≠ b ≠ c) (α ≠ δ ≠ β ≠ 90°)", ans: true, exp: "عبارة صحيحة." },
+            { id: "c22", section: "crystals", secName: "البلورات", type: "tf", q: "نظام الميول الثلاثة يوجد به محور أحادي انقلابي واحد ومركز تماثل", ans: true, exp: "عبارة صحيحة." },
+            { id: "c23", section: "crystals", secName: "البلورات", type: "tf", q: "أهم المعادن التي تتبلور في الميول الثلاثة معدن الميكروكلين ومعدن البلاجيوكليز", ans: true, exp: "عبارة صحيحة." },
+            { id: "c24", section: "crystals", secName: "البلورات", type: "tf", q: "النظام السداسي (a1 = a2 = a3 ≠ c) (α = β = 90° ≠ δ = 120°)", ans: true, exp: "عبارة صحيحة." },
+            { id: "c25", section: "crystals", secName: "البلورات", type: "tf", q: "النظام السداسي يوجد به محور سداسي وستة محاور ثنائية وسبع مستويات ومركز تماثل", ans: true, exp: "عبارة صحيحة." },
+            { id: "c26", section: "crystals", secName: "البلورات", type: "tf", q: "أهم المعادن التي تتبلور في نظام السداسي معدن الجرافيت ومعدن البريل", ans: true, exp: "عبارة صحيحة." },
+            { id: "c27", section: "crystals", secName: "البلورات", type: "tf", q: "النظام الثلاثي يوجد به محور ثلاثي انقلابي وثلاث محاور ثنائية وثلاث مستويات ومركز تماثل", ans: true, exp: "عبارة صحيحة." },
+            { id: "c28", section: "crystals", secName: "البلورات", type: "tf", q: "أهم المعادن التي تتبلور في نظام الثلاثي معدن الكوارتز ومعدن الكالسيت", ans: true, exp: "عبارة صحيحة." },
+            // أسئلة الاختياري (MCQ) للبلورات (46-58)
+            { id: "c46", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل البريود هو:", options: ["(ه ك ل)", "(100)", "(110)", "(111)"], ans: 0, exp: "الإجابة الصحيحة هي (ه ك ل)." },
+            { id: "c47", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل ذو الإثني عشر وجهاً معيناً هو:", options: ["(110)", "(111)", "(001)", "(100)"], ans: 0, exp: "معامل ميلر لذي الاثني عشر وجهاً معينياً هو (110)." },
+            { id: "c48", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل ثلاثة الثمانية أوجه هو:", options: ["(ه ه ل)", "(ه ك 0)", "(ه ل ل)", "(ه ك ل)"], ans: 0, exp: "معامل ميلر لثلاثة الثمانية أوجه هو (ه ه ل)." },
+            { id: "c49", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل الثمانية أوجه هو:", options: ["(111)", "(110)", "(100)", "(001)"], ans: 0, exp: "معامل ميلر لثماني الأوجه هو (111)." },
+            { id: "c50", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل المنشور الرباعي طراز أول هو:", options: ["(110)", "(100)", "(001)", "(111)"], ans: 0, exp: "معامل ميلر للمنشور الرباعي طراز أول هو (110)." },
+            { id: "c51", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل المنشور الرباعي طراز ثاني هو:", options: ["(100)", "(110)", "(011)", "(111)"], ans: 0, exp: "معامل ميلر للمنشور الرباعي طراز ثاني هو (100)." },
+            { id: "c52", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل المنشور المعيني القائم هو:", options: ["(110)", "(100)", "(001)", "(111)"], ans: 0, exp: "معامل ميلر للمنشور المعيني القائم هو (110)." },
+            { id: "c53", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل الهرم المزدوج الرباعي طراز أول هو:", options: ["(111)", "(110)", "(101)", "(001)"], ans: 0, exp: "معامل ميلر للهرم المزدوج الرباعي طراز أول هو (111)." },
+            { id: "c54", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل المسطح القاعدي هو:", options: ["(001)", "(100)", "(010)", "(111)"], ans: 0, exp: "معامل ميلر للمسطح القاعدي هو (001)." },
+            { id: "c55", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل المسطح الأمامي هو:", options: ["(100)", "(001)", "(010)", "(110)"], ans: 0, exp: "معامل ميلر للمسطح الأمامي هو (100)." },
+            { id: "c56", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل المسطح الجانبي هو:", options: ["(010)", "(100)", "(001)", "(111)"], ans: 0, exp: "معامل ميلر للمسطح الجانبي هو (010)." },
+            { id: "c57", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل قبة أ هو:", options: ["(011)", "(101)", "(110)", "(111)"], ans: 0, exp: "معامل ميلر لقبة أ هو (011)." },
+            { id: "c58", section: "crystals", secName: "البلورات", type: "mcq", q: "معامل ميلر لشكل قبة ب هو:", options: ["(101)", "(011)", "(110)", "(111)"], ans: 0, exp: "معامل ميلر لقبة ب هو (101)." }
+        ];
+
+        // =================== قاعدة البيانات (القسم الثاني: المعادن - 50 سؤالاً) ===================
+        const mineralsQuestions = [
+            { id: "m1", section: "minerals", secName: "المعادن", type: "tf", q: "الزجاج معدن", ans: false, exp: "خطأ؛ الصواب: الزجاج مادة غير متبلورة لا تنطبق عليها شروط المعدن." },
+            { id: "m11", section: "minerals", secName: "المعادن", type: "tf", q: "معادن الميكا أحادية التشقق", ans: true, exp: "عبارة صحيحة؛ الميكا لها تشقق قاعدي تام في اتجاه واحد." },
+            { id: "m2", section: "minerals", secName: "المعادن", type: "tf", q: "معدن التلك صلابته 2", ans: false, exp: "خطأ؛ الصواب: صلابة معدن التلك هي 1 على مقياس موهس (الجبس صلابته 2)." },
+            { id: "m12", section: "minerals", secName: "المعادن", type: "tf", q: "مخدش معدن الهيماتيت لونه أحمر طوبي", ans: true, exp: "عبارة صحيحة؛ المخدش الأحمر الطوبي صفة مميزة للهيماتيت." },
+            { id: "m3", section: "minerals", secName: "المعادن", type: "tf", q: "معدن الكبريت لونه أخضر", ans: false, exp: "خطأ؛ الصواب: معدن الكبريت لونه أصفر زاهي." },
+            { id: "m13", section: "minerals", secName: "المعادن", type: "tf", q: "معدن الكوارتز صلابته 7", ans: true, exp: "عبارة صحيحة." },
+            { id: "m4", section: "minerals", secName: "المعادن", type: "tf", q: "معدن البيريت بريقه لافلزي", ans: false, exp: "خطأ؛ الصواب: البيريت بريقه فلزي (يشبه الذهب)." },
+            { id: "m14", section: "minerals", secName: "المعادن", type: "tf", q: "معدن الكوارتز النقي عديم اللون", ans: true, exp: "عبارة صحيحة." },
+            { id: "m5", section: "minerals", secName: "المعادن", type: "tf", q: "معدن الكوارتز بريقه فلزي", ans: false, exp: "خطأ؛ الصواب: الكوارتز بريقه زجاجي لافلزي." },
+            { id: "m15", section: "minerals", secName: "المعادن", type: "tf", q: "معدن الكوارتز النقي مكسره محاري", ans: true, exp: "عبارة صحيحة." },
+            { id: "m6", section: "minerals", secName: "المعادن", type: "tf", q: "معدن الجبس بريقه فلزي", ans: false, exp: "خطأ؛ الصواب: الجبس بريقه لافلزي (لؤلؤي أو حريري)." },
+            { id: "m16", section: "minerals", secName: "المعادن", type: "tf", q: "معادن الميكا شفافة", ans: true, exp: "عبارة صحيحة." },
+            { id: "m7", section: "minerals", secName: "المعادن", type: "tf", q: "معدن السنبار لونه أزرق", ans: false, exp: "خطأ؛ الصواب: السنبار لونه أحمر قرمزي." },
+            { id: "m17", section: "minerals", secName: "المعادن", type: "tf", q: "معدن الجالينا فلزي", ans: true, exp: "عبارة صحيحة؛ الجالينا له بريق فلزي قوي." },
+            { id: "m8", section: "minerals", secName: "المعادن", type: "tf", q: "معدن الجالينا شفاف", ans: false, exp: "خطأ؛ الصواب: معدن الجالينا معتم (غير شفاف)." },
+            { id: "m18", section: "minerals", secName: "المعادن", type: "tf", q: "معدن الماجنتيت لونه أسود", ans: true, exp: "عبارة صحيحة." },
+            { id: "m9", section: "minerals", secName: "المعادن", type: "tf", q: "معدن الألماس صلابته 8", ans: false, exp: "خطأ؛ الصواب: صلابة الألماس هي 10 وهو أصلد المعادن." },
+            { id: "m19", section: "minerals", secName: "المعادن", type: "tf", q: "مخدش معدن الجوثيت أصفر بني", ans: true, exp: "عبارة صحيحة." },
+            { id: "m10", section: "minerals", secName: "المعادن", type: "tf", q: "الوزن النوعي للذهب 9", ans: false, exp: "خطأ؛ الصواب: الوزن النوعي للذهب مرتفع ويبلغ حوالي 19.3." },
+            { id: "m20", section: "minerals", secName: "المعادن", type: "tf", q: "الوزن النوعي للكوارتز 2.65", ans: true, exp: "عبارة صحيحة." },
+            { id: "m21", section: "minerals", secName: "المعادن", type: "tf", q: "الذهب والبلاتين والكبريت والفضة والألماس والجرافيت معادن عنصرية", ans: true, exp: "عبارة صحيحة؛ تتكون من عنصر واحد فقط." },
+            { id: "m22", section: "minerals", secName: "المعادن", type: "tf", q: "الجالينا والبيريت والسنبار والكالكوسيت والكالكوبيريت من مجموعة الكبريتيدات", ans: true, exp: "عبارة صحيحة." },
+            { id: "m23", section: "minerals", secName: "المعادن", type: "tf", q: "الكوراندم والهيماتيت والماجنتيت والكروميت والكاسيتريت والروتيل من مجموعة الأكاسيد", ans: true, exp: "عبارة صحيحة." },
+            { id: "m24", section: "minerals", secName: "المعادن", type: "tf", q: "الجوثيت والمانجانيت والليبيدوكروسيت من مجموعة الهيدروكسيدات", ans: true, exp: "عبارة صحيحة." },
+            { id: "m25", section: "minerals", secName: "المعادن", type: "tf", q: "الهاليت والفلوريت من مجموعة الهاليدات", ans: true, exp: "عبارة صحيحة." },
+            { id: "m26", section: "minerals", secName: "المعادن", type: "tf", q: "الكالسيت والماجنزيت والملاكيت والسيديريت من مجموعة الكربونات", ans: true, exp: "عبارة صحيحة." },
+            { id: "m27", section: "minerals", secName: "المعادن", type: "tf", q: "الأنهيدريت والجبس والباريت والسلستيت من مجموعة الكبريتات", ans: true, exp: "عبارة صحيحة." },
+            { id: "m28", section: "minerals", secName: "المعادن", type: "tf", q: "الأباتيت والمونازيت من مجموعة الفوسفات", ans: true, exp: "عبارة صحيحة." },
+            { id: "m29", section: "minerals", secName: "المعادن", type: "tf", q: "الأوليفين والجارنت والميكا والتلك والبلاجيوكليز والأرثوكليز والكوارتز والبيروكسين والهورنبلند من مجموعة السليكات", ans: true, exp: "عبارة صحيحة." },
+            { id: "m30", section: "minerals", secName: "المعادن", type: "tf", q: "عنصر الألومنيوم يوجد في معدن الكوراندم والبوكسيت", ans: true, exp: "عبارة صحيحة." },
+            { id: "m31", section: "minerals", secName: "المعادن", type: "tf", q: "عنصر الحديد يوجد في معدن الهيماتيت والماجنتيت والجوثيت", ans: true, exp: "عبارة صحيحة." },
+            { id: "m32", section: "minerals", secName: "المعادن", type: "tf", q: "عنصر الرصاص يوجد في معدن الجالينا، والزنك في السفاليريت، والزئبق في السنبار، والقصدير في الكاسيتريت", ans: true, exp: "عبارة صحيحة." },
+            { id: "m33", section: "minerals", secName: "المعادن", type: "tf", q: "ينشأ معدن الهاليت والكالسيت والجبس من المحاليل الأرضية", ans: true, exp: "عبارة صحيحة." },
+            { id: "m34", section: "minerals", secName: "المعادن", type: "tf", q: "ينشأ معدن الجالينا والسفاليريت والكالكوبيريت والتوباز والكوارتز من المياه المجماتية", ans: true, exp: "عبارة صحيحة." },
+            { id: "m35", section: "minerals", secName: "المعادن", type: "tf", q: "ينشأ معدن الجرافيت والجارنت والسربنتين والتلك من الصخور المتحولة", ans: true, exp: "عبارة صحيحة." },
+            // أسئلة الاختياري (MCQ) للمعادن (36-50)
+            { id: "m36", section: "minerals", secName: "المعادن", type: "mcq", q: "معدن عنصري فلزي:", options: ["ذهب", "جالينا", "روتيل", "سفاليريت"], ans: 0, exp: "الذهب معدن عنصري فلزي." },
+            { id: "m37", section: "minerals", secName: "المعادن", type: "mcq", q: "معدن عنصري لا فلزي:", options: ["كبريت", "بلاتين", "نحاس", "حديد"], ans: 0, exp: "الكبريت معدن عنصري لا فلزي." },
+            { id: "m38", section: "minerals", secName: "المعادن", type: "mcq", q: "معدن كبريتيدات وأملاح كبريتية:", options: ["جالينا", "ذهب", "روتيل", "كالسيت"], ans: 0, exp: "الجالينا (كبريتيد الرصاص) من مجموعة الكبريتيدات." },
+            { id: "m39", section: "minerals", secName: "المعادن", type: "mcq", q: "معدن من الأكاسيد:", options: ["كوبريت", "بزموت", "بورنيت", "فضة"], ans: 0, exp: "الكوبريت (أكسيد النحاس) من مجموعة الأكاسيد." },
+            { id: "m40", section: "minerals", secName: "المعادن", type: "mcq", q: "معدن من الهيدروكسيدات:", options: ["جوثيت", "كوراندم", "هاليت", "كوارتز"], ans: 0, exp: "الجوثيت من مجموعة الهيدروكسيدات." },
+            { id: "m41", section: "minerals", secName: "المعادن", type: "mcq", q: "معدن من الهاليدات:", options: ["هاليت", "جوثيت", "كوراندم", "بيروكسين"], ans: 0, exp: "الهاليت (ملح الطعام) من مجموعة الهاليدات." },
+            { id: "m42", section: "minerals", secName: "المعادن", type: "mcq", q: "معدن من الكربونات:", options: ["كالسيت", "كوراندم", "كاسيتريت", "باريت"], ans: 0, exp: "الكالسيت من مجموعة الكربونات." },
+            { id: "m43", section: "minerals", secName: "المعادن", type: "mcq", q: "معدن من الكبريتات:", options: ["جبس", "سيديريت", "أوليفين", "أباتيت"], ans: 0, exp: "الجبس من مجموعة الكبريتات." },
+            { id: "m44", section: "minerals", secName: "المعادن", type: "mcq", q: "معدن من الفوسفات:", options: ["أباتيت", "هورنبلند", "بيريل", "أوليفين"], ans: 0, exp: "الأباتيت من مجموعة الفوسفات." },
+            { id: "m45", section: "minerals", secName: "المعادن", type: "mcq", q: "معدن من السليكات:", options: ["أوليفين", "كلسيت", "كوبريت", "جبس"], ans: 0, exp: "الأوليفين من مجموعة السليكات." },
+            { id: "m46", section: "minerals", secName: "المعادن", type: "mcq", q: "للحصول على عنصر الألومنيوم:", options: ["كوراندم", "سلفيت", "روتيل", "جالينا"], ans: 0, exp: "الكوراندم غني بعنصر الألومنيوم." },
+            { id: "m47", section: "minerals", secName: "المعادن", type: "mcq", q: "للحصول على عنصر الرصاص:", options: ["جالينا", "سلفيت", "روتيل", "سفاليريت"], ans: 0, exp: "الجالينا هو الخام الرئيسي لعنصر الرصاص." },
+            { id: "m48", section: "minerals", secName: "المعادن", type: "mcq", q: "للحصول على عنصر الزنك:", options: ["سفاليريت", "سلفيت", "سفين", "أباتيت"], ans: 0, exp: "السفاليريت هو الخام الرئيسي لعنصر الزنك." },
+            { id: "m49", section: "minerals", secName: "المعادن", type: "mcq", q: "للحصول على عنصر الفوسفور:", options: ["أباتيت", "كاسيتريت", "كروميت", "أوليفين"], ans: 0, exp: "الأباتيت من أهم مصادر الفوسفور." },
+            { id: "m50", section: "minerals", secName: "المعادن", type: "mcq", q: "للحصول على عنصر اليورانيوم:", options: ["يورانينيت", "أوليفين", "تلك", "جبس"], ans: 0, exp: "اليورانينيت هو الخام الرئيسي لعنصر اليورانيوم." }
+        ];
+
+        // حالة التطبيق
+        let appMode = 'practice'; // 'practice' | 'exam'
+        let appType = 'all';      // 'all' | 'tf' | 'mcq'
+        let currentSectionKey = 'all';
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = {};     // { questionId: answerValue }
+        let starredIds = new Set();
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        // خلط المصفوفة عشوائياً (Fisher-Yates)
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // خلط خيارات الاختياري حتى لا تكون الإجابة الصحيحة دائماً A
+        function shuffleMcqOptions(q) {
+            if (q.type !== 'mcq') return q;
+            const correctText = q.options[q.ans];
+            const newOptions = shuffleArray(q.options);
+            return {
+                ...q,
+                options: newOptions,
+                ans: newOptions.indexOf(correctText)
+            };
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function setMode(mode) {
+            appMode = mode;
+            const pBtn = document.getElementById('modePracticeBtn');
+            const eBtn = document.getElementById('modeExamBtn');
+            if (mode === 'practice') {
+                pBtn.className = "py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition bg-blue-600 text-white shadow-md shadow-blue-600/20";
+                eBtn.className = "py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+            } else {
+                eBtn.className = "py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition bg-blue-600 text-white shadow-md shadow-blue-600/20";
+                pBtn.className = "py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+            }
+        }
+
+        function setType(type) {
+            appType = type;
+            ['all', 'tf', 'mcq'].forEach(t => {
+                const btn = document.getElementById(`type${t.charAt(0).toUpperCase() + t.slice(1)}Btn`);
+                if (t === type) {
+                    btn.className = "flex-1 min-w-[90px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-blue-600 text-white shadow-sm";
+                } else {
+                    btn.className = "flex-1 min-w-[90px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+                }
+            });
+        }
+
+        function startQuiz(sectionKey) {
+            currentSectionKey = sectionKey;
+            let pool = [];
+            if (sectionKey === 'crystals') {
+                pool = [...crystalsQuestions];
+                document.getElementById('quizHeaderTitle').textContent = 'أولاً: البلورات';
+            } else if (sectionKey === 'minerals') {
+                pool = [...mineralsQuestions];
+                document.getElementById('quizHeaderTitle').textContent = 'ثانياً: المعادن';
+            } else {
+                pool = [...crystalsQuestions, ...mineralsQuestions];
+                document.getElementById('quizHeaderTitle').textContent = 'اختبار شامل (البلورات + المعادن)';
+            }
+
+            if (appType !== 'all') {
+                pool = pool.filter(q => q.type === appType);
+            }
+
+            // خلط خيارات الـ MCQ
+            pool = pool.map(q => shuffleMcqOptions(q));
+
+            // خلط الأسئلة إذا كان Shuffle مفعلاً
+            if (document.getElementById('shuffleCheck').checked) {
+                pool = shuffleArray(pool);
+            }
+
+            activeQuestions = pool;
+            currentIndex = 0;
+            userAnswers = {};
+
+            document.getElementById('hubView').classList.add('hidden');
+            document.getElementById('resultsView').classList.add('hidden');
+            document.getElementById('quizView').classList.remove('hidden');
+
+            renderCurrentQuestion();
+            renderNavigator();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartSameQuiz() {
+            startQuiz(currentSectionKey);
+        }
+
+        function goHome() {
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultsView').classList.add('hidden');
+            document.getElementById('hubView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleStar() {
+            const q = activeQuestions[currentIndex];
+            if (!q) return;
+            if (starredIds.has(q.id)) starredIds.delete(q.id);
+            else starredIds.add(q.id);
+            updateStarUI();
+            renderNavigator();
+        }
+
+        function updateStarUI() {
+            const q = activeQuestions[currentIndex];
+            const btn = document.getElementById('starBtn');
+            const icon = document.getElementById('starIcon');
+            if (starredIds.has(q.id)) {
+                icon.textContent = '★';
+                btn.classList.add('text-amber-500', 'border-amber-500/50', 'bg-amber-500/10');
+            } else {
+                icon.textContent = '☆';
+                btn.classList.remove('text-amber-500', 'border-amber-500/50', 'bg-amber-500/10');
+            }
+        }
+
+        function getCurrentScore() {
+            let score = 0;
+            activeQuestions.forEach(q => {
+                if (userAnswers.hasOwnProperty(q.id) && userAnswers[q.id] === q.ans) {
+                    score++;
+                }
+            });
+            return score;
+        }
+
+        function selectOption(val) {
+            const q = activeQuestions[currentIndex];
+            // في وضع التدريب، نسمح بتغيير الإجابة أو إبقائها؟ نثبتها أو نسمح بالاختيار المباشر
+            if (appMode === 'practice' && userAnswers.hasOwnProperty(q.id)) return;
+            userAnswers[q.id] = val;
+            renderCurrentQuestion();
+            renderNavigator();
+        }
+
+        function renderCurrentQuestion() {
+            const q = activeQuestions[currentIndex];
+            if (!q) return;
+
+            const total = activeQuestions.length;
+            const hasAns = userAnswers.hasOwnProperty(q.id);
+            const userVal = userAnswers[q.id];
+            const isCorrect = hasAns && userVal === q.ans;
+
+            // تحديث الشارات والتقدم
+            document.getElementById('pillIndex').textContent = `سؤال ${currentIndex + 1} من ${total}`;
+            document.getElementById('pillSection').textContent = q.secName;
+            document.getElementById('pillType').textContent = q.type === 'tf' ? 'صح / خطأ' : 'اختياري';
+            document.getElementById('pillScore').textContent = appMode === 'practice' ? `الدرجة: ${getCurrentScore()}` : `المجابة: ${Object.keys(userAnswers).length}`;
+            document.getElementById('progressBar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+            updateStarUI();
+
+            // نص السؤال
+            document.getElementById('questionText').textContent = q.q;
+
+            // الخيارات
+            const optBox = document.getElementById('optionsContainer');
+            let html = '';
+
+            if (q.type === 'tf') {
+                const tfItems = [
+                    { val: true, label: 'صح', icon: '✓' },
+                    { val: false, label: 'خطأ', icon: '✗' }
+                ];
+                tfItems.forEach(item => {
+                    let cls = "bg-slate-50 dark:bg-[#0f1524] border-slate-200 dark:border-[#232c45] text-slate-800 dark:text-slate-100 hover:border-blue-500";
+                    let badgeCls = "bg-slate-200 dark:bg-[#1a2238] text-slate-700 dark:text-slate-300";
+
+                    if (hasAns) {
+                        if (appMode === 'practice') {
+                            if (item.val === q.ans) {
+                                cls = "bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300";
+                                badgeCls = "bg-emerald-500 text-white";
+                            } else if (item.val === userVal) {
+                                cls = "bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300";
+                                badgeCls = "bg-rose-500 text-white";
+                            }
+                        } else if (item.val === userVal) {
+                            cls = "bg-blue-600/15 border-blue-500 text-blue-600 dark:text-blue-300";
+                            badgeCls = "bg-blue-600 text-white";
+                        }
+                    }
+
+                    html += `
+                        <button onclick="selectOption(${item.val})" class="w-full p-4 rounded-2xl border-2 transition flex items-center gap-3.5 text-right font-bold text-base ${cls}">
+                            <span class="w-9 h-9 rounded-xl flex items-center justify-center font-black text-base shrink-0 ${badgeCls}">${item.icon}</span>
+                            <span>${item.label}</span>
+                        </button>
+                    `;
+                });
+            } else {
+                q.options.forEach((optText, idx) => {
+                    let cls = "bg-slate-50 dark:bg-[#0f1524] border-slate-200 dark:border-[#232c45] text-slate-800 dark:text-slate-100 hover:border-blue-500";
+                    let badgeCls = "bg-slate-200 dark:bg-[#1a2238] text-slate-700 dark:text-slate-300";
+
+                    if (hasAns) {
+                        if (appMode === 'practice') {
+                            if (idx === q.ans) {
+                                cls = "bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300";
+                                badgeCls = "bg-emerald-500 text-white";
+                            } else if (idx === userVal) {
+                                cls = "bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300";
+                                badgeCls = "bg-rose-500 text-white";
+                            }
+                        } else if (idx === userVal) {
+                            cls = "bg-blue-600/15 border-blue-500 text-blue-600 dark:text-blue-300";
+                            badgeCls = "bg-blue-600 text-white";
+                        }
+                    }
+
+                    html += `
+                        <button onclick="selectOption(${idx})" class="w-full p-4 rounded-2xl border-2 transition flex items-center gap-3.5 text-right font-bold text-sm sm:text-base ${cls}">
+                            <span class="w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm shrink-0 ${badgeCls}">${LETTERS[idx]}</span>
+                            <span>${optText}</span>
+                        </button>
+                    `;
+                });
+            }
+            optBox.innerHTML = html;
+
+            // التوضيح العلمي في وضع التدريب
+            const expBox = document.getElementById('explanationBox');
+            if (appMode === 'practice' && hasAns) {
+                expBox.classList.remove('hidden');
+                if (isCorrect) {
+                    expBox.className = "mt-5 p-4 rounded-2xl border text-sm leading-relaxed bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-200";
+                    expBox.innerHTML = `<span class="font-extrabold block mb-1">✓ إجابة صحيحة!</span>${q.exp}`;
+                } else {
+                    expBox.className = "mt-5 p-4 rounded-2xl border text-sm leading-relaxed bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-200";
+                    expBox.innerHTML = `<span class="font-extrabold block mb-1">✗ إجابة خاطئة</span>${q.exp}`;
+                }
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // أزرار السابق والتالي
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            document.getElementById('nextBtn').textContent = (currentIndex === total - 1) ? 'إنهاء وعرض النتيجة ✓' : 'التالي ←';
+        }
+
+        function renderNavigator() {
+            const grid = document.getElementById('navigatorGrid');
+            document.getElementById('answeredCountLabel').textContent = `تمت الإجابة: ${Object.keys(userAnswers).length} / ${activeQuestions.length}`;
+
+            let html = '';
+            activeQuestions.forEach((q, idx) => {
+                const isCurrent = idx === currentIndex;
+                const hasAns = userAnswers.hasOwnProperty(q.id);
+                const isCorrect = hasAns && userAnswers[q.id] === q.ans;
+                const isStarred = starredIds.has(q.id);
+
+                let cls = "bg-slate-100 dark:bg-[#0f1524] border-slate-200 dark:border-[#232c45] text-slate-700 dark:text-slate-300";
+                if (hasAns) {
+                    if (appMode === 'practice') {
+                        cls = isCorrect
+                            ? "bg-emerald-500/20 border-emerald-500 text-emerald-600 dark:text-emerald-300"
+                            : "bg-rose-500/20 border-rose-500 text-rose-600 dark:text-rose-300";
+                    } else {
+                        cls = "bg-blue-600/25 border-blue-500 text-blue-600 dark:text-blue-300";
+                    }
+                }
+                if (isCurrent) {
+                    cls += " ring-2 ring-blue-500 border-blue-500";
+                }
+
+                html += `
+                    <button onclick="jumpTo(${idx})" class="relative h-9 rounded-xl border text-xs font-extrabold transition hover:scale-105 ${cls}">
+                        ${idx + 1}
+                        ${isStarred ? '<span class="absolute -top-1 -left-1 text-[10px] text-amber-400">★</span>' : ''}
+                    </button>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        function jumpTo(idx) {
+            currentIndex = idx;
+            renderCurrentQuestion();
+            renderNavigator();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+                renderNavigator();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+                renderNavigator();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const total = activeQuestions.length;
+            let correct = 0;
+            const wrongList = [];
+
+            activeQuestions.forEach(q => {
+                if (userAnswers.hasOwnProperty(q.id) && userAnswers[q.id] === q.ans) {
+                    correct++;
+                } else {
+                    wrongList.push(q);
+                }
+            });
+
+            const wrong = total - correct;
+            const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            document.getElementById('resTotal').textContent = total;
+            document.getElementById('resCorrect').textContent = correct;
+            document.getElementById('resWrong').textContent = wrong;
+            document.getElementById('resPercent').textContent = percent + '%';
+            document.getElementById('resultEmoji').textContent = percent >= 80 ? '🏆' : percent >= 50 ? '👍' : '📚';
+
+            const reviewSec = document.getElementById('reviewWrongSection');
+            const reviewBox = document.getElementById('reviewWrongList');
+
+            if (wrongList.length > 0) {
+                reviewSec.classList.remove('hidden');
+                reviewBox.innerHTML = wrongList.map(q => {
+                    const correctLabel = q.type === 'tf' ? (q.ans ? 'صح' : 'خطأ') : q.options[q.ans];
+                    return `
+                        <div class="bg-white dark:bg-[#13192b] rounded-2xl border border-rose-500/30 p-4 shadow-sm">
+                            <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">${q.secName} &bull; ${q.type === 'tf' ? 'صح / خطأ' : 'اختياري'}</div>
+                            <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-2">${q.q}</div>
+                            <div class="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 mb-1">الإجابة الصحيحة: ${correctLabel}</div>
+                            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${q.exp}</div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                reviewSec.classList.add('hidden');
+            }
+
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultsView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // تحديث الأعداد في الصفحة الرئيسية عند التحميل
+        window.onload = function() {
+            const cTf = crystalsQuestions.filter(q => q.type === 'tf').length;
+            const cMcq = crystalsQuestions.filter(q => q.type === 'mcq').length;
+            const mTf = mineralsQuestions.filter(q => q.type === 'tf').length;
+            const mMcq = mineralsQuestions.filter(q => q.type === 'mcq').length;
+
+            document.getElementById('crystalsMeta').textContent = `${crystalsQuestions.length} سؤالاً • ${cTf} صح/خطأ • ${cMcq} اختياري`;
+            document.getElementById('mineralsMeta').textContent = `${mineralsQuestions.length} سؤالاً • ${mTf} صح/خطأ • ${mMcq} اختياري`;
+            document.getElementById('allMeta').textContent = `${crystalsQuestions.length + mineralsQuestions.length} سؤالاً • ${cTf + mTf} صح/خطأ • ${cMcq + mMcq} اختياري`;
+            document.getElementById('hubTotalBadge').textContent = `قسمان • ${crystalsQuestions.length + mineralsQuestions.length} سؤال موثق`;
+        };
+    </script>
+</body>
+</html>
